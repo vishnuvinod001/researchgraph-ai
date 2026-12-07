@@ -7,3 +7,4 @@ data/
 .idea/
 .vscode/
 neo4j_data/
+*.egg-info/
