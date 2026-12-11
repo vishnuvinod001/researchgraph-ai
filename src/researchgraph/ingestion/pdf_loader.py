@@ -1,7 +1,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-import fitz # PyMuPDF
+#import fitz # PyMuPDF
+import pymupdf
 
 @dataclass
 class Page:
@@ -17,7 +18,7 @@ class ParsedDocument:
     
 def load_pdf(path: str | Path) -> ParsedDocument:
     path = Path(path)
-    with fitz.open(path) as pdf:
+    with pymupdf.open(path) as pdf:
         pages = [Page(number= i + 1, text = p.get_text()) for i, p in enumerate(pdf)]
         title = (pdf.metadata or {}).get("title") or path.stem
     
